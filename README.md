@@ -1,5 +1,11 @@
 # 📚 DocuBase
 
+![Faithfulness](https://img.shields.io/badge/Faithfulness-100%25-brightgreen)
+![Context Recall](https://img.shields.io/badge/Context_Recall-100%25-brightgreen)
+![Context Precision](https://img.shields.io/badge/Context_Precision-96.33%25-blue)
+![Evaluation](https://img.shields.io/badge/Evaluation-RAGAS-purple)
+![Test Questions](https://img.shields.io/badge/Test_Questions-5-grey)
+
 **DocuBase** is an end-to-end, high-performance Document Processing and Retrieval-Augmented Generation (RAG) system built with Python. It ingests multi-format documents, generates dense vector embeddings using Sentence Transformers, stores them in ChromaDB, and performs semantic search and context-aware QA using OpenAI-compatible LLM endpoints (e.g., NVIDIA NIM).
 
 ---
@@ -17,6 +23,7 @@
 - **Vector Embeddings**: Generates dense numerical embeddings using `SentenceTransformer` models (default: `all-MiniLM-L6-v2`).
 - **Persistent Vector Store**: Powered by **ChromaDB** (`chromadb.PersistentClient`) for fast persistent storage, similarity search, and collection management.
 - **RAG Search Pipeline**: Integrates with LLMs (NVIDIA NIM / OpenAI API via `langchain-openai`) to synthesize concise, context-bound answers with source citations (`[Source 1]`, `[Source 2]`, etc.).
+- **RAG Performance Evaluation**: Integrates RAGAS for quantitative assessment of retrieval and generation quality, measuring answer correctness, answer relevancy, faithfulness, context precision, and context recall.
 
 ---
 
@@ -141,6 +148,52 @@ print(f"Answer:\n{answer}")
 ```bash
 python app.py
 ```
+---
+
+## 📊 Evaluation & Performance
+
+DocuBase is evaluated using **RAGAS (Retrieval-Augmented Generation Assessment)** to quantitatively assess both retrieval effectiveness and answer generation quality.
+
+### Evaluation Methodology
+
+The RAG pipeline was evaluated on an initial dataset of 5 questions, each containing:
+
+- User query
+- Ground-truth reference answer
+- Retrieved document contexts
+- LLM-generated response
+
+The evaluation measures answer accuracy, relevance, factual grounding, and the effectiveness of document retrieval.
+
+### RAGAS Evaluation Results
+
+| Metric | Score | Description |
+|---|---:|---|
+| Answer Correctness | 0.8444 (84.44%) | Correctness of generated answers against reference answers |
+| Answer Relevancy | 0.8400 (84.00%) | Relevance of generated answers to user queries |
+| Faithfulness | 1.0000 (100%) | Consistency of generated claims with retrieved context |
+| Context Precision | 0.9633 (96.33%) | Ranking quality of relevant retrieved document chunks |
+| Context Recall | 1.0000 (100%) | Ability to retrieve information required to answer queries |
+
+### Key Findings
+
+- **100% Faithfulness:** Generated answers remained grounded in the retrieved document context across the evaluation dataset.
+- **100% Context Recall:** The retrieved contexts covered all reference-answer claims assessed during evaluation.
+- **96.33% Context Precision:** Relevant document chunks were effectively prioritized during retrieval.
+- **84.44% Answer Correctness:** Generated responses demonstrated strong alignment with ground-truth answers.
+- **84% Answer Relevancy:** Generated responses were largely relevant to the corresponding user queries.
+
+### Evaluation Limitations & Future Improvements
+
+These results represent an initial evaluation on 5 questions and should not be interpreted as performance guarantees across all document types or queries.
+
+Future evaluation improvements include:
+
+- Expanding the evaluation dataset with diverse and complex queries.
+- Evaluating across multiple document formats and knowledge domains.
+- Benchmarking different embedding models and chunking strategies.
+- Comparing retrieval configurations and top-k values.
+- Evaluating multi-document reasoning and out-of-context queries.
 
 ---
 ## Changes in current version (v0.1.1)

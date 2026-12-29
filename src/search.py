@@ -18,7 +18,7 @@ class SearchPipeline:
         self.base_url=os.getenv(base_url)
         self.model_name=os.getenv(model_name)
     
-    def create_llm(self, temp: int = 0.1, tokens: int=1024) -> ChatOpenAI:
+    def create_llm(self, temp: int = 0.1, tokens: int=4096) -> ChatOpenAI:
         """Create the NVIDIA-compatible chat model from environment variables."""
         return ChatOpenAI(
             api_key=self.api_key,
@@ -26,6 +26,7 @@ class SearchPipeline:
             model=self.model_name,
             temperature=temp,
             max_tokens=tokens,
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
         )
     
     def _format_context(self, results: list[dict[str, Any]]) -> str:
